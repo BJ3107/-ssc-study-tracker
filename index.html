@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>SSC CGL 2025 — Study Command Center</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F4F2ED;--card:#fff;--text:#1a1a1a;--muted:#888;--border:#E4E1D8;
+  --health:#2EAB7B;--work:#3A7BD5;--personal:#E09A20;--break:#C9496B;
+  --radius:12px;--shadow:0 2px 10px rgba(0,0,0,.06);
+  --reasoning:#7C3AED;--english:#E09A20;--math:#3A7BD5;--gk:#2EAB7B;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:1.5rem 1rem 5rem}
+.wrap{max-width:900px;margin:0 auto}
+
+/* ===== EXAM BANNER ===== */
+.exam-banner{background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);border-radius:16px;padding:20px 24px;margin-bottom:1.2rem;color:#fff;position:relative;overflow:hidden;box-shadow:0 8px 32px rgba(48,43,99,.35)}
+.exam-banner::before{content:'';position:absolute;top:-40px;right:-40px;width:160px;height:160px;background:rgba(255,255,255,.04);border-radius:50%}
+.exam-banner::after{content:'';position:absolute;bottom:-30px;right:60px;width:100px;height:100px;background:rgba(255,255,255,.03);border-radius:50%}
+.eb-top{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px;position:relative;z-index:1}
+.eb-title{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:500;letter-spacing:.01em}
+.eb-sub{font-size:12px;opacity:.65;margin-top:3px}
+.eb-days{text-align:right}
+.eb-count{font-size:3rem;font-weight:700;line-height:1;background:linear-gradient(135deg,#f8d57e,#f4a261);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.eb-days-lbl{font-size:11px;opacity:.6;text-align:right;margin-top:2px}
+.eb-bars{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px;position:relative;z-index:1}
+.eb-bar-item{background:rgba(255,255,255,.07);border-radius:10px;padding:10px 12px}
+.eb-bar-lbl{font-size:10px;opacity:.65;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px;display:flex;justify-content:space-between}
+.eb-bar-lbl span{opacity:1;font-size:11px;font-weight:700}
+.eb-track{height:5px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden}
+.eb-fill{height:100%;border-radius:99px;transition:width .6s ease}
+.eb-target{font-size:10px;opacity:.5;margin-top:5px}
+.eb-milestones{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;position:relative;z-index:1}
+.eb-ms{font-size:10px;background:rgba(255,255,255,.08);border-radius:99px;padding:4px 10px;opacity:.75}
+.eb-ms.done{background:rgba(46,171,123,.25);opacity:1;color:#6effc5}
+.eb-date-input{display:flex;align-items:center;gap:8px;margin-top:10px;position:relative;z-index:1}
+.eb-date-input label{font-size:11px;opacity:.6}
+.eb-date-input input{font-family:'DM Sans',sans-serif;font-size:12px;padding:4px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;outline:none;cursor:pointer}
+.eb-date-input input::-webkit-calendar-picker-indicator{filter:invert(1);opacity:.6;cursor:pointer}
+
+/* ===== MOCK TEST TRACKER ===== */
+.mock-section{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;margin-bottom:1.2rem;box-shadow:var(--shadow)}
+.section-title{font-size:13px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.section-title span{background:var(--text);color:#fff;border-radius:6px;padding:2px 8px;font-size:10px;letter-spacing:.05em}
+.mock-tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+.mtab{font-family:'DM Sans',sans-serif;font-size:12px;padding:6px 14px;border:1px solid var(--border);border-radius:99px;background:transparent;color:var(--muted);cursor:pointer;transition:all .15s}
+.mtab.active{background:var(--text);color:#fff;border-color:var(--text)}
+.mock-entry{display:none}
+.mock-entry.active{display:block}
+.mock-date-row{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.mock-date-row label{font-size:12px;color:var(--muted)}
+.mock-date-row input[type=date]{font-family:'DM Sans',sans-serif;font-size:12px;padding:5px 10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);outline:none}
+.subj-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.subj-card{border-radius:10px;padding:12px 14px;border:2px solid transparent;transition:border-color .15s}
+.subj-card.reasoning{background:#f5f0ff}
+.subj-card.english{background:#fff8ee}
+.subj-card.math{background:#eef4fc}
+.subj-card.gk{background:#edfaf3}
+.subj-card:focus-within{border-color:currentColor}
+.subj-card.reasoning:focus-within{border-color:#7C3AED}
+.subj-card.english:focus-within{border-color:#E09A20}
+.subj-card.math:focus-within{border-color:#3A7BD5}
+.subj-card.gk:focus-within{border-color:#2EAB7B}
+.subj-name{font-size:10px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;margin-bottom:6px}
+.subj-card.reasoning .subj-name{color:#7C3AED}
+.subj-card.english .subj-name{color:#C47F10}
+.subj-card.math .subj-name{color:#3A7BD5}
+.subj-card.gk .subj-name{color:#2EAB7B}
+.subj-inp-row{display:flex;align-items:center;gap:5px}
+.subj-inp{font-family:'DM Sans',sans-serif;font-size:18px;font-weight:600;width:52px;padding:3px 5px;border:none;background:transparent;color:var(--text);outline:none;border-bottom:2px solid var(--border);transition:border-color .15s;text-align:center}
+.subj-inp:focus{border-color:#888}
+.subj-max{font-size:12px;color:var(--muted)}
+.subj-pct{font-size:10px;color:var(--muted);margin-top:4px}
+.mock-total-row{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--bg);border-radius:10px;margin-bottom:12px;flex-wrap:wrap;gap:8px}
+.mt-label{font-size:12px;color:var(--muted)}
+.mt-score{font-size:1.5rem;font-weight:700}
+.mt-score.good{color:#2EAB7B}
+.mt-score.ok{color:#E09A20}
+.mt-score.low{color:#C9496B}
+.mt-vs-target{font-size:11px;color:var(--muted)}
+.mt-notes-row{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
+.mt-notes{font-family:'DM Sans',sans-serif;font-size:12px;flex:1;min-width:180px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);outline:none;resize:none;transition:border-color .15s;min-height:60px}
+.mt-notes:focus{border-color:#aaa}
+.mock-save-btn{font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;padding:9px 20px;background:var(--text);color:#fff;border:none;border-radius:8px;cursor:pointer;transition:opacity .15s;white-space:nowrap;align-self:flex-end}
+.mock-save-btn:hover{opacity:.8}
+
+/* MOCK HISTORY */
+.mock-history{margin-top:16px}
+.mh-title{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.mh-empty{text-align:center;padding:1.5rem;color:var(--muted);font-size:13px}
+.mh-row{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;margin-bottom:6px;background:var(--bg);font-size:12px;flex-wrap:wrap;gap:6px}
+.mh-date{color:var(--muted);min-width:68px;font-size:11px}
+.mh-src{font-size:10px;padding:2px 8px;border-radius:99px;font-weight:600;letter-spacing:.05em}
+.mh-src.rbe{background:#ffe4e4;color:#b91c1c}
+.mh-src.cgl{background:#e0e7ff;color:#3730a3}
+.mh-src.chsl{background:#fef3c7;color:#92400e}
+.mh-chips{display:flex;gap:5px;flex-wrap:wrap;flex:1}
+.mh-chip{font-size:10px;padding:2px 7px;border-radius:5px;font-weight:600}
+.mh-chip.reasoning{background:#f5f0ff;color:#7C3AED}
+.mh-chip.english{background:#fff8ee;color:#C47F10}
+.mh-chip.math{background:#eef4fc;color:#3A7BD5}
+.mh-chip.gk{background:#edfaf3;color:#2EAB7B}
+.mh-total{font-weight:700;margin-left:auto}
+.mh-total.good{color:#2EAB7B}
+.mh-total.ok{color:#E09A20}
+.mh-total.low{color:#C9496B}
+.mh-del{background:none;border:none;color:var(--muted);cursor:pointer;font-size:15px;opacity:0;transition:opacity .15s;padding:2px 5px}
+.mh-row:hover .mh-del{opacity:1}
+.mh-del:hover{color:#C9496B}
+.mh-note{font-size:10px;color:var(--muted);width:100%;padding-left:68px;font-style:italic}
+
+/* SUBJECT PROGRESS SUMMARY */
+.subj-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.2rem}
+.ss-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px 15px;box-shadow:var(--shadow)}
+.ss-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.ss-name{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.ss-name.reasoning{color:#7C3AED}
+.ss-name.english{color:#C47F10}
+.ss-name.math{color:#3A7BD5}
+.ss-name.gk{color:#2EAB7B}
+.ss-avg{font-size:18px;font-weight:700}
+.ss-target{font-size:10px;color:var(--muted);margin-bottom:6px}
+.ss-track{height:5px;background:var(--border);border-radius:99px;overflow:hidden;margin-bottom:5px}
+.ss-fill{height:100%;border-radius:99px;transition:width .5s}
+.ss-fill.reasoning{background:#7C3AED}
+.ss-fill.english{background:#E09A20}
+.ss-fill.math{background:#3A7BD5}
+.ss-fill.gk{background:#2EAB7B}
+.ss-trend{font-size:10px;color:var(--muted)}
+.ss-trend.up{color:#2EAB7B}
+.ss-trend.down{color:#C9496B}
+
+/* GK + MATH DAILY LOG */
+.daily-logs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1.2rem}
+.log-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+.log-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:6px}
+.log-title{font-size:13px;font-weight:600}
+.log-counter{font-size:12px;font-weight:700;padding:4px 12px;border-radius:99px}
+.log-counter.gk{background:#edfaf3;color:#2EAB7B}
+.log-counter.math{background:#eef4fc;color:#3A7BD5}
+.log-today{background:var(--bg);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.log-today-lbl{font-size:10px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.log-checks{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.log-check{display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;user-select:none}
+.log-check input[type=checkbox]{accent-color:#2EAB7B;width:14px;height:14px;cursor:pointer}
+.log-inp-row{display:flex;gap:6px;flex-wrap:wrap}
+.log-inp{font-family:'DM Sans',sans-serif;font-size:12px;padding:6px 10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);outline:none;transition:border-color .15s;flex:1;min-width:80px}
+.log-inp:focus{border-color:#aaa}
+.log-btn{font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;padding:6px 14px;border:none;border-radius:8px;cursor:pointer;transition:opacity .15s;color:#fff;white-space:nowrap}
+.log-btn.gk{background:#2EAB7B}
+.log-btn.math{background:#3A7BD5}
+.log-btn:hover{opacity:.85}
+.log-mini-hist{max-height:120px;overflow-y:auto}
+.log-mini-hist::-webkit-scrollbar{width:3px}
+.log-mini-hist::-webkit-scrollbar-thumb{background:var(--border);border-radius:99px}
+.lmh-row{display:flex;align-items:center;gap:8px;font-size:11px;padding:5px 0;border-bottom:1px solid var(--border);color:var(--muted)}
+.lmh-row:last-child{border-bottom:none}
+.lmh-date{min-width:52px;font-size:10px}
+.lmh-tag{font-size:10px;padding:1px 6px;border-radius:4px;font-weight:600}
+.lmh-tag.gk{background:#edfaf3;color:#2EAB7B}
+.lmh-tag.math{background:#eef4fc;color:#3A7BD5}
+.lmh-del{margin-left:auto;background:none;border:none;color:var(--muted);cursor:pointer;font-size:13px;opacity:0;transition:opacity .15s}
+.lmh-row:hover .lmh-del{opacity:1}
+
+/* ===== SAVE BAR ===== */
+.save-bar{display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:10px 16px;margin-bottom:1rem;box-shadow:var(--shadow);flex-wrap:wrap;gap:8px}
+.save-status{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:7px}
+.sdot{width:9px;height:9px;border-radius:50%;background:#2EAB7B;flex-shrink:0;transition:background .3s}
+.sdot.dirty{background:#E09A20}
+.save-btns{display:flex;gap:6px;flex-wrap:wrap}
+.sbtn{font-family:'DM Sans',sans-serif;font-size:12px;padding:5px 13px;border:1px solid var(--border);border-radius:99px;background:transparent;color:var(--text);cursor:pointer;transition:all .15s;white-space:nowrap}
+.sbtn:hover{background:var(--text);color:#fff;border-color:var(--text)}
+.sbtn.accent{background:var(--text);color:#fff;border-color:var(--text)}
+.sbtn.accent:hover{opacity:.8}
+
+/* STATS */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.2rem}
+.scard{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:13px 15px;box-shadow:var(--shadow);text-align:center}
+.snum{font-size:22px;font-weight:600;line-height:1}
+.slbl{font-size:10px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.ssub{font-size:10px;color:var(--muted);margin-top:2px}
+
+/* TEMPLATE PANEL */
+.tpl-panel{background:var(--card);border:2px solid #3A7BD5;border-radius:var(--radius);padding:18px 20px;margin-bottom:1.2rem;box-shadow:var(--shadow);display:none}
+.tpl-panel.open{display:block}
+.tpl-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:.9rem;flex-wrap:wrap;gap:8px}
+.tpl-title{font-size:15px;font-weight:600;color:#185FA5}
+.tpl-hint{font-size:11px;color:var(--muted);margin-top:2px}
+.tpl-task{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--border);border-radius:9px;margin-bottom:6px;background:var(--bg);animation:pop .2s ease}
+.tpl-task .stripe{width:4px;height:24px;border-radius:3px;flex-shrink:0;cursor:pointer;transition:width .15s}
+.tpl-task .stripe:hover{width:7px}
+.tpl-ef{border:none;background:transparent;font-family:'DM Sans',sans-serif;color:var(--text);outline:none;padding:3px 5px;border-radius:5px;transition:background .12s}
+.tpl-ef:hover{background:rgba(0,0,0,.05)}
+.tpl-ef:focus{background:rgba(0,0,0,.07)}
+.tpl-tf{font-size:11px;font-weight:500;color:var(--muted);width:82px;text-align:center}
+.tpl-nf{flex:1;font-size:13px;min-width:0}
+.tpl-csel{font-family:'DM Sans',sans-serif;font-size:11px;padding:3px 6px;border:1px solid var(--border);border-radius:6px;background:var(--card);color:var(--muted);cursor:pointer;outline:none}
+.tpl-dbtn{opacity:0;background:none;border:none;font-size:17px;color:var(--muted);cursor:pointer;padding:2px 5px;border-radius:4px;transition:all .15s;line-height:1;flex-shrink:0}
+.tpl-task:hover .tpl-dbtn{opacity:1}
+.tpl-dbtn:hover{color:var(--break);background:#fef0f3}
+.tpl-add-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:.8rem;padding-top:.8rem;border-top:1px solid var(--border)}
+.tpl-add-row input,.tpl-add-row select{font-family:'DM Sans',sans-serif;font-size:13px;padding:7px 10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);outline:none;transition:border-color .15s}
+.tpl-add-row input:focus,.tpl-add-row select:focus{border-color:#aaa}
+#ta-time{width:115px}
+#ta-name{flex:1;min-width:120px}
+#ta-cat{width:115px}
+.tpl-save-btn{font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;padding:7px 16px;background:#3A7BD5;color:#fff;border:none;border-radius:8px;cursor:pointer;transition:opacity .15s;white-space:nowrap}
+.tpl-save-btn:hover{opacity:.85}
+.tpl-note{font-size:11px;color:#185FA5;margin-top:8px;padding:8px 12px;background:#EEF4FC;border-radius:8px}
+
+/* MONTH NAV */
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.1rem;flex-wrap:wrap;gap:10px}
+.month-title{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:500}
+.nav-group{display:flex;gap:6px}
+.nbtn{font-family:'DM Sans',sans-serif;font-size:13px;padding:7px 15px;border:1px solid var(--border);border-radius:99px;background:var(--card);color:var(--text);cursor:pointer;transition:all .15s;white-space:nowrap}
+.nbtn:hover{background:var(--text);color:#fff;border-color:var(--text)}
+.time-toggle{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);cursor:pointer;user-select:none}
+.tt-track{width:34px;height:18px;background:var(--border);border-radius:99px;position:relative;transition:background .2s;flex-shrink:0}
+.tt-track.on{background:#2EAB7B}
+.tt-thumb{width:14px;height:14px;background:#fff;border-radius:50%;position:absolute;top:2px;left:2px;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.tt-track.on .tt-thumb{left:18px}
+
+/* CALENDAR */
+.cal-wrap{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);margin-bottom:1.4rem}
+.day-headers{display:grid;grid-template-columns:repeat(7,1fr);border-bottom:1px solid var(--border)}
+.dh{text-align:center;font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:9px 4px}
+.cal-dates{display:grid;grid-template-columns:repeat(7,1fr)}
+.dc{min-height:82px;border-right:0.5px solid var(--border);border-bottom:0.5px solid var(--border);padding:7px 8px 5px;cursor:pointer;transition:background .15s;display:flex;flex-direction:column;gap:3px}
+.dc:nth-child(7n){border-right:none}
+.dc:hover{background:#F9F8F5}
+.dc.other{opacity:.28}
+.dc.today .dn{background:var(--text);color:#fff;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center}
+.dc.sel{background:#EEF4FC}
+.dc.sel .dn{background:#3A7BD5;color:#fff;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center}
+.dc.complete{background:#F0FAF5}
+.dn{font-size:13px;font-weight:500;width:24px;height:24px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cell-dots{display:flex;flex-wrap:wrap;gap:3px;min-height:8px}
+.cdot{width:5px;height:5px;border-radius:50%}
+.cell-prog-wrap{margin-top:auto}
+.cell-bar-track{height:3px;background:var(--border);border-radius:99px;overflow:hidden}
+.cell-bar-fill{height:100%;border-radius:99px;transition:width .3s}
+.cell-count{font-size:9px;color:var(--muted);text-align:right;margin-top:2px;line-height:1}
+
+/* PANEL */
+.panel{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow)}
+.panel-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem;flex-wrap:wrap;gap:8px}
+.panel-date{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:500}
+.panel-sub{font-size:12px;color:var(--muted);margin-top:3px}
+.legend{display:flex;gap:10px;flex-wrap:wrap}
+.leg{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted)}
+.legd{width:7px;height:7px;border-radius:50%}
+
+/* PROGRESS */
+.prog-wrap{margin-bottom:1.1rem;background:var(--bg);border-radius:10px;padding:12px 14px}
+.prog-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
+.prog-lbl{font-size:12px;color:var(--muted)}
+.prog-nums{font-size:12px;font-weight:600;color:var(--text)}
+.prog-track{height:8px;background:var(--border);border-radius:99px;overflow:hidden;margin-bottom:7px}
+.prog-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#2EAB7B,#3A7BD5);transition:width .4s ease;width:0%}
+.prog-cats{display:flex;gap:10px;flex-wrap:wrap}
+.pcat{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted)}
+.pcat-bar-wrap{width:55px;height:4px;background:var(--border);border-radius:99px;overflow:hidden}
+.pcat-bar{height:100%;border-radius:99px;transition:width .4s}
+
+/* TASKS */
+.task{display:flex;align-items:center;gap:9px;border:1px solid var(--border);border-radius:10px;padding:9px 12px;margin-bottom:6px;background:var(--card);transition:all .18s;animation:pop .2s ease}
+@keyframes pop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.task:hover{transform:translateY(-1px);box-shadow:0 3px 12px rgba(0,0,0,.07)}
+.task.done{background:#F8F7F3;opacity:.5;box-shadow:none}
+.task.done:hover{transform:none;box-shadow:none}
+.cb{width:19px;height:19px;border-radius:50%;border:2px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;cursor:pointer;transition:all .18s}
+.task.done .cb{background:#2EAB7B;border-color:#2EAB7B}
+.stripe{width:4px;height:26px;border-radius:3px;flex-shrink:0;cursor:pointer;transition:width .15s}
+.stripe:hover{width:7px}
+.ef{border:none;background:transparent;font-family:'DM Sans',sans-serif;color:var(--text);outline:none;padding:3px 5px;border-radius:5px;transition:background .12s}
+.ef:hover{background:rgba(0,0,0,.04)}
+.ef:focus{background:rgba(0,0,0,.06)}
+.task.done .ef{color:var(--muted);text-decoration:line-through}
+.tf{font-size:11px;font-weight:500;color:var(--muted);width:82px;text-align:center}
+.tf.hide{display:none}
+.nf{flex:1;font-size:13px;min-width:0}
+.csel{font-family:'DM Sans',sans-serif;font-size:11px;padding:3px 6px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--muted);cursor:pointer;outline:none}
+.csel:focus{border-color:#aaa}
+.dbtn{opacity:0;background:none;border:none;font-size:17px;color:var(--muted);cursor:pointer;padding:2px 5px;border-radius:4px;transition:all .15s;line-height:1;flex-shrink:0}
+.task:hover .dbtn{opacity:1}
+.dbtn:hover{color:var(--break);background:#fef0f3}
+
+/* ADD */
+.add-sec{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border)}
+.add-lbl{font-size:10px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.add-row{display:flex;gap:7px;flex-wrap:wrap}
+.add-row input,.add-row select{font-family:'DM Sans',sans-serif;font-size:13px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);outline:none;transition:border-color .15s}
+.add-row input:focus,.add-row select:focus{border-color:#aaa}
+#ni-time{width:115px}
+#ni-name{flex:1;min-width:130px}
+#ni-cat{width:115px}
+.abtn{font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;padding:8px 18px;background:var(--text);color:#fff;border:none;border-radius:8px;cursor:pointer;transition:opacity .15s}
+.abtn:hover{opacity:.8}
+.reset-tpl-btn{font-family:'DM Sans',sans-serif;font-size:12px;color:#3A7BD5;background:none;border:1px solid #B5D4F4;border-radius:99px;padding:5px 12px;cursor:pointer;transition:all .15s;margin-top:8px}
+.reset-tpl-btn:hover{background:#EEF4FC}
+.bot-row{display:flex;justify-content:space-between;align-items:center;margin-top:.9rem;flex-wrap:wrap;gap:6px}
+.hint{font-size:10px;color:#bbb}
+.rstbtn{font-family:'DM Sans',sans-serif;font-size:11px;color:var(--muted);background:none;border:none;cursor:pointer;text-decoration:underline}
+.rstbtn:hover{color:var(--text)}
+.empty-msg{text-align:center;padding:2.2rem;color:var(--muted);font-size:13px}
+
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(16px);background:#1a1a1a;color:#fff;font-size:13px;padding:10px 22px;border-radius:99px;opacity:0;transition:all .28s;pointer-events:none;z-index:9999;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{text-align:center;margin-top:2.5rem;font-size:11px;color:#bbb}
+
+/* MOBILE */
+@media(max-width:600px){
+  .stats-row,.subj-summary{grid-template-columns:repeat(2,1fr)}
+  .subj-grid{grid-template-columns:repeat(2,1fr)}
+  .eb-bars{grid-template-columns:repeat(2,1fr)}
+  .daily-logs{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+<div class="wrap">
+
+<!-- ===== EXAM BANNER ===== -->
+<div class="exam-banner">
+  <div class="eb-top">
+    <div>
+      <div class="eb-title">SSC CGL 2025 — Command Center</div>
+      <div class="eb-sub">Target: 170/200 &nbsp;·&nbsp; 3 Mocks/day &nbsp;·&nbsp; 45-Day Sprint</div>
+    </div>
+    <div class="eb-days">
+      <div class="eb-count" id="eb-days-count">45</div>
+      <div class="eb-days-lbl">days remaining</div>
+    </div>
+  </div>
+  <div class="eb-bars">
+    <div class="eb-bar-item">
+      <div class="eb-bar-lbl">Reasoning<span id="eb-r-avg">—</span></div>
+      <div class="eb-track"><div class="eb-fill" id="eb-r-fill" style="background:#7C3AED;width:0%"></div></div>
+      <div class="eb-target">Target: 48/50</div>
+    </div>
+    <div class="eb-bar-item">
+      <div class="eb-bar-lbl">English<span id="eb-e-avg">—</span></div>
+      <div class="eb-track"><div class="eb-fill" id="eb-e-fill" style="background:#E09A20;width:0%"></div></div>
+      <div class="eb-target">Target: 42/50</div>
+    </div>
+    <div class="eb-bar-item">
+      <div class="eb-bar-lbl">Math<span id="eb-m-avg">—</span></div>
+      <div class="eb-track"><div class="eb-fill" id="eb-m-fill" style="background:#3A7BD5;width:0%"></div></div>
+      <div class="eb-target">Target: 45/50</div>
+    </div>
+    <div class="eb-bar-item">
+      <div class="eb-bar-lbl">GK<span id="eb-g-avg">—</span></div>
+      <div class="eb-track"><div class="eb-fill" id="eb-g-fill" style="background:#2EAB7B;width:0%"></div></div>
+      <div class="eb-target">Target: 35/50</div>
+    </div>
+  </div>
+  <div class="eb-milestones" id="eb-milestones"></div>
+  <div class="eb-date-input">
+    <label>Exam date:</label>
+    <input type="date" id="exam-date-inp" oninput="setExamDate(this.value)"/>
+  </div>
+</div>
+
+<!-- ===== SUBJECT SUMMARY CARDS ===== -->
+<div class="subj-summary">
+  <div class="ss-card">
+    <div class="ss-top"><div class="ss-name reasoning">Reasoning</div><div class="ss-avg" id="ss-r-avg" style="color:#7C3AED">—</div></div>
+    <div class="ss-target">Target avg: 48 &nbsp;·&nbsp; Max: 50</div>
+    <div class="ss-track"><div class="ss-fill reasoning" id="ss-r-fill" style="width:0%"></div></div>
+    <div class="ss-trend" id="ss-r-trend">No data yet</div>
+  </div>
+  <div class="ss-card">
+    <div class="ss-top"><div class="ss-name english">English</div><div class="ss-avg" id="ss-e-avg" style="color:#E09A20">—</div></div>
+    <div class="ss-target">Target avg: 42 &nbsp;·&nbsp; Max: 50</div>
+    <div class="ss-track"><div class="ss-fill english" id="ss-e-fill" style="width:0%"></div></div>
+    <div class="ss-trend" id="ss-e-trend">No data yet</div>
+  </div>
+  <div class="ss-card">
+    <div class="ss-top"><div class="ss-name math">Math</div><div class="ss-avg" id="ss-m-avg" style="color:#3A7BD5">—</div></div>
+    <div class="ss-target">Target avg: 45 &nbsp;·&nbsp; Max: 50</div>
+    <div class="ss-track"><div class="ss-fill math" id="ss-m-fill" style="width:0%"></div></div>
+    <div class="ss-trend" id="ss-m-trend">No data yet</div>
+  </div>
+  <div class="ss-card">
+    <div class="ss-top"><div class="ss-name gk">GK</div><div class="ss-avg" id="ss-g-avg" style="color:#2EAB7B">—</div></div>
+    <div class="ss-target">Target avg: 35 &nbsp;·&nbsp; Max: 50</div>
+    <div class="ss-track"><div class="ss-fill gk" id="ss-g-fill" style="width:0%"></div></div>
+    <div class="ss-trend" id="ss-g-trend">No data yet</div>
+  </div>
+</div>
+
+<!-- ===== MOCK TEST TRACKER ===== -->
+<div class="mock-section">
+  <div class="section-title">📝 Mock Test Entry <span>3 / DAY</span></div>
+  <div class="mock-tabs">
+    <button class="mtab active" onclick="switchMockTab('rbe',this)">RBE Mock</button>
+    <button class="mtab" onclick="switchMockTab('cgl',this)">SSC CGL 2025 PYQ</button>
+    <button class="mtab" onclick="switchMockTab('chsl',this)">SSC CHSL 2025 PYQ</button>
+  </div>
+
+  <!-- ENTRY FORM (same for all, controlled by JS) -->
+  <div class="mock-entry active" id="me-rbe">
+    <div class="mock-date-row">
+      <label>Date:</label>
+      <input type="date" id="me-rbe-date"/>
+    </div>
+    <div class="subj-grid">
+      <div class="subj-card reasoning">
+        <div class="subj-name">Reasoning</div>
+        <div class="subj-inp-row"><input class="subj-inp" id="rbe-r" type="number" min="0" max="50" placeholder="0"/><span class="subj-max">/ 50</span></div>
+        <div class="subj-pct" id="rbe-r-pct">—</div>
+      </div>
+      <div class="subj-card english">
+        <div class="subj-name">English</div>
+        <div class="subj-inp-row"><input class="subj-inp" id="rbe-e" type="number" min="0" max="50" placeholder="0"/><span class="subj-max">/ 50</span></div>
+        <div class="subj-pct" id="rbe-e-pct">—</div>
+      </div>
+      <div class="subj-card math">
+        <div class="subj-name">Math</div>
+        <div class="subj-inp-row"><input class="subj-inp" id="rbe-m" type="number" min="0" max="50" placeholder="0"/><span class="subj-max">/ 50</span></div>
+        <div class="subj-pct" id="rbe-m-pct">—</div>
+      </div>
+      <div class="subj-card gk">
+        <div class="subj-name">GK</div>
+        <div class="subj-inp-row"><input class="subj-inp" id="rbe-g" type="number" min="0" max="50" placeholder="0"/><span class="subj-max">/ 50</span></div>
+        <div class="subj-pct" id="rbe-g-pct">—</div>
+      </div>
+    </div>
+    <div class="mock-total-row">
+      <span class="mt-label">Total Score</span>
+      <div><span class="mt-score" id="rbe-total">0 / 200</span><div class="mt-vs-target" id="rbe-vs">—</div></div>
+    </div>
+    <div class="mt-notes-row">
+      <textarea class="mt-notes" id="rbe-notes" placeholder="Notes: weak areas, mistakes, strategy..."></textarea>
+      <button class="mock-save-btn" onclick="saveMock('rbe')">Save Mock</button>
+    </div>
+  </div>
+
+  <div class="mock-entry" id="me-cgl">
+    <div class="mock-date-row"><label>Date:</label><input type="date" id="me-cgl-date"/></div>
+    <div class="subj-grid">
+      <div class="subj-card reasoning"><div class="subj-name">Reasoning</div><div class="subj-inp-row"><input class="subj-inp" id="cgl-r" type="number" min="0" max="50" placeholder="0"/><span class="subj-max">/ 50</span></div><div class="subj-pct" id="cgl-r-pct">—</div></div>
+      <div class="subj-card english"><div class="subj-name">English</div><div class="subj-inp-row"><input class="subj-inp" id="cgl-e" type="number" min="0" max="50" placeholder="0"/><span class="subj-max">/ 50</span></div><div class="subj-pct" id="cgl-e-pct">—</div></div>
+      <div class="subj-card math"><div class="subj-name">Math</div><div class="subj-inp-row"><input class="subj-inp" id="cgl-m" type="number" min="0" max="50" placeholder="0"/><span class="subj-max">/ 50</span></div><div class="subj-pct" id="cgl-m-pct">—</div></div>
+      <div class="subj-card gk"><div class="subj-name">GK</div><div class="subj-inp-row"><input class="subj-inp" id="cgl-g" type="number" min="0" max="50" placeholder="0"/><span class="subj-max">/ 50</span></div><div class="subj-pct" id="cgl-g-pct">—</div></div>
+    </div>
+    <div class="mock-total-row"><span class="mt-label">Total Score</span><div><span class="mt-score" id="cgl-total">0 / 200</span><div class="mt-vs-target" id="cgl-vs">—</div></div></div>
+    <div class="mt-notes-row"><textarea class="mt-notes" id="cgl-notes" placeholder="Notes..."></textarea><button class="mock-save-btn" onclick="saveMock('cgl')">Save Mock</button></div>
+  </div>
+
+  <div class="mock-entry" id="me-chsl">
+    <div class="mock-date-row"><label>Date:</label><input type="date" id="me-chsl-date"/></div>
+    <div class="subj-grid">
+      <div class="subj-card reasoning"><div class="subj-name">Reasoning</div><div class="subj-inp-row"><input class="subj-inp" id="chsl-r" type="number" min="0" max="50" placeholder="0"/><span class="subj-max">/ 50</span></div><div class="subj-pct" id="chsl-r-pct">—</div></div>
+      <div class="subj-card english"><div class="subj-name">English</div><div class="subj-inp-row"><input class="subj-inp" id="chsl-e" type="number" min="0" max="50" placeholder="0"/><span class="subj-max">/ 50</span></div><div class="subj-pct" id="chsl-e-pct">—</div></div>
+      <div class="subj-card math"><div class="subj-name">Math</div><div class="subj-inp-row"><input class="subj-inp" id="chsl-m" type="number" min="0" max="50" placeholder="0"/><span class="subj-max">/ 50</span></div><div class="subj-pct" id="chsl-m-pct">—</div></div>
+      <div class="subj-card gk"><div class="subj-name">GK</div><div class="subj-inp-row"><input class="subj-inp" id="chsl-g" type="number" min="0" max="50" placeholder="0"/><span class="subj-max">/ 50</span></div><div class="subj-pct" id="chsl-g-pct">—</div></div>
+    </div>
+    <div class="mock-total-row"><span class="mt-label">Total Score</span><div><span class="mt-score" id="chsl-total">0 / 200</span><div class="mt-vs-target" id="chsl-vs">—</div></div></div>
+    <div class="mt-notes-row"><textarea class="mt-notes" id="chsl-notes" placeholder="Notes..."></textarea><button class="mock-save-btn" onclick="saveMock('chsl')">Save Mock</button></div>
+  </div>
+
+  <!-- MOCK HISTORY -->
+  <div class="mock-history">
+    <div class="mh-title">History</div>
+    <div id="mock-history-list"></div>
+  </div>
+</div>
+
+<!-- ===== GK + MATH DAILY LOGS ===== -->
+<div class="daily-logs">
+  <!-- GK LOG -->
+  <div class="log-card">
+    <div class="log-head">
+      <div class="log-title">📚 GK Daily Log</div>
+      <div class="log-counter gk"><span id="gk-lec-done">0</span>/40 lec &nbsp;·&nbsp; <span id="gk-pdf-done">0</span>/40 PDFs</div>
+    </div>
+    <div class="log-today">
+      <div class="log-today-lbl">Today's GK</div>
+      <div class="log-checks">
+        <label class="log-check"><input type="checkbox" id="gk-lec1" onchange="logGKCheck()"/> Lecture 1</label>
+        <label class="log-check"><input type="checkbox" id="gk-lec2" onchange="logGKCheck()"/> Lecture 2</label>
+        <label class="log-check"><input type="checkbox" id="gk-pdf1" onchange="logGKCheck()"/> Anki PDF 1</label>
+        <label class="log-check"><input type="checkbox" id="gk-pdf2" onchange="logGKCheck()"/> Anki PDF 2</label>
+      </div>
+      <div class="log-inp-row">
+        <input class="log-inp" id="gk-topic" placeholder="Topic name (e.g. Polity Ch 3)"/>
+        <button class="log-btn gk" onclick="saveGKDay()">Log Day</button>
+      </div>
+    </div>
+    <div class="log-mini-hist" id="gk-hist"></div>
+  </div>
+
+  <!-- MATH LOG -->
+  <div class="log-card">
+    <div class="log-head">
+      <div class="log-title">🔢 Math Daily Log</div>
+      <div class="log-counter math"><span id="math-lec-done">0</span>/45 lec &nbsp;·&nbsp; <span id="math-q-done">0</span> Q solved</div>
+    </div>
+    <div class="log-today">
+      <div class="log-today-lbl">Today's Math</div>
+      <div class="log-checks">
+        <label class="log-check"><input type="checkbox" id="math-lec" onchange="logMathCheck()"/> Lecture done</label>
+        <label class="log-check"><input type="checkbox" id="math-100q" onchange="logMathCheck()"/> 100 Questions</label>
+      </div>
+      <div class="log-inp-row">
+        <input class="log-inp" id="math-topic" placeholder="Topic (e.g. Percentage)"/>
+        <input class="log-inp" id="math-score" type="number" min="0" max="100" placeholder="Q score" style="max-width:80px"/>
+        <button class="log-btn math" onclick="saveMathDay()">Log Day</button>
+      </div>
+    </div>
+    <div class="log-mini-hist" id="math-hist"></div>
+  </div>
+</div>
+
+<!-- ===== SAVE BAR ===== -->
+<div class="save-bar">
+  <div class="save-status">
+    <div class="sdot" id="sdot"></div>
+    <span id="stxt">All changes saved</span>
+  </div>
+  <div class="save-btns">
+    <button class="sbtn accent" onclick="toggleTemplate()">⚙ Edit My Template</button>
+    <button class="sbtn" onclick="exportData()">Export backup</button>
+    <button class="sbtn" onclick="document.getElementById('imp').click()">Import backup</button>
+    <button class="sbtn" onclick="clearAll()">Clear all data</button>
+    <input type="file" id="imp" accept=".json" style="display:none" onchange="importData(event)"/>
+  </div>
+</div>
+
+<!-- TEMPLATE EDITOR -->
+<div class="tpl-panel" id="tpl-panel">
+  <div class="tpl-header">
+    <div>
+      <div class="tpl-title">My Daily Template</div>
+      <div class="tpl-hint">These tasks load automatically on every new day you open. Edit them anytime.</div>
+    </div>
+    <button class="tpl-save-btn" onclick="saveTemplate()">Save Template</button>
+  </div>
+  <div id="tpl-list"></div>
+  <div class="tpl-add-row">
+    <input id="ta-time" type="text" placeholder="Time (e.g. 9:00 AM)"/>
+    <input id="ta-name" type="text" placeholder="Add task to template..."/>
+    <select id="ta-cat">
+      <option value="health">Health</option>
+      <option value="work">Work</option>
+      <option value="personal">Personal</option>
+      <option value="break">Break</option>
+    </select>
+    <button class="tpl-save-btn" onclick="addToTemplate()">Add</button>
+  </div>
+  <div class="tpl-note">Changes here affect future days only. Days you've already opened keep their own tasks.</div>
+</div>
+
+<!-- STATS -->
+<div class="stats-row">
+  <div class="scard"><div class="snum" id="st-streak" style="color:#E09A20">0</div><div class="slbl">Day Streak</div><div class="ssub" id="st-streak-sub">days in a row</div></div>
+  <div class="scard"><div class="snum" id="st-month" style="color:#3A7BD5">0%</div><div class="slbl">This Month</div><div class="ssub">completion rate</div></div>
+  <div class="scard"><div class="snum" id="st-best">—</div><div class="slbl">Best Day</div><div class="ssub">most completed</div></div>
+  <div class="scard"><div class="snum" id="st-alltime" style="color:#2EAB7B">0</div><div class="slbl">All Time Done</div><div class="ssub">total tasks</div></div>
+</div>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="month-title" id="month-title"></div>
+  <div class="nav-group">
+    <button class="nbtn" onclick="shiftMonth(-1)">← Prev</button>
+    <button class="nbtn" onclick="goToday()">Today</button>
+    <button class="nbtn" onclick="shiftMonth(1)">Next →</button>
+  </div>
+  <div class="time-toggle" onclick="toggleTime()">
+    <div class="tt-track on" id="tt-track"><div class="tt-thumb"></div></div>
+    Show time
+  </div>
+</div>
+
+<!-- CALENDAR -->
+<div class="cal-wrap">
+  <div class="day-headers">
+    <div class="dh">Sun</div><div class="dh">Mon</div><div class="dh">Tue</div>
+    <div class="dh">Wed</div><div class="dh">Thu</div><div class="dh">Fri</div><div class="dh">Sat</div>
+  </div>
+  <div class="cal-dates" id="cal-dates"></div>
+</div>
+
+<!-- PANEL -->
+<div class="panel">
+  <div class="panel-head">
+    <div>
+      <div class="panel-date" id="panel-date">Select a day</div>
+      <div class="panel-sub" id="panel-sub"></div>
+    </div>
+    <div class="legend">
+      <div class="leg"><div class="legd" style="background:#2EAB7B"></div>Health</div>
+      <div class="leg"><div class="legd" style="background:#3A7BD5"></div>Work</div>
+      <div class="leg"><div class="legd" style="background:#E09A20"></div>Personal</div>
+      <div class="leg"><div class="legd" style="background:#C9496B"></div>Break</div>
+    </div>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-top"><span class="prog-lbl">Daily progress</span><span class="prog-nums" id="pp-nums">0 / 0 · 0%</span></div>
+    <div class="prog-track"><div class="prog-fill" id="pp-fill"></div></div>
+    <div class="prog-cats" id="pp-cats"></div>
+  </div>
+  <div id="task-list"></div>
+  <div class="add-sec">
+    <div class="add-lbl">+ Add task to this day only</div>
+    <div class="add-row">
+      <input id="ni-time" type="text" placeholder="Time (e.g. 9:00 AM)"/>
+      <input id="ni-name" type="text" placeholder="Task name..."/>
+      <select id="ni-cat">
+        <option value="health">Health</option>
+        <option value="work">Work</option>
+        <option value="personal">Personal</option>
+        <option value="break">Break</option>
+      </select>
+      <button class="abtn" onclick="addTask()">Add</button>
+    </div>
+    <button class="reset-tpl-btn" onclick="resetDayToTemplate()">↺ Reset this day to my template</button>
+  </div>
+  <div class="bot-row">
+    <span class="hint">Click time or name to edit · Click colour bar to change category · Hover for delete</span>
+    <button class="rstbtn" onclick="resetDay()">Reset checkmarks</button>
+  </div>
+</div>
+
+<footer>SSC CGL 2025 · You got this! · Data auto-saved locally</footer>
+</div>
+
+<script>
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const SHORT_MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const CAT_COLORS={health:'#2EAB7B',work:'#3A7BD5',personal:'#E09A20',break:'#C9496B'};
+const CAT_CYCLE=['health','work','personal','break'];
+const KEY='ssc_cgl_v1';
+const SUBJ_TARGETS={r:48,e:42,m:45,g:35};
+const SUBJ_MAX=50;
+
+const BUILTIN_TEMPLATE=[
+  {time:'6:00 AM',name:'Wake up & stretch',cat:'health'},
+  {time:'6:30 AM',name:'Morning workout',cat:'health'},
+  {time:'7:30 AM',name:'Shower & breakfast',cat:'personal'},
+  {time:'9:00 AM',name:'GK — 2 Lectures + Anki PDFs',cat:'work'},
+  {time:'10:30 AM',name:'Short break',cat:'break'},
+  {time:'10:45 AM',name:'Math — 1 Lecture',cat:'work'},
+  {time:'12:00 PM',name:'Math — 100 Practice Questions',cat:'work'},
+  {time:'1:00 PM',name:'Lunch',cat:'health'},
+  {time:'2:00 PM',name:'Mock 1 — RBE',cat:'work'},
+  {time:'3:15 PM',name:'Mock 1 Review & Analysis',cat:'work'},
+  {time:'4:00 PM',name:'Break & walk',cat:'break'},
+  {time:'4:30 PM',name:'Mock 2 — SSC CGL PYQ',cat:'work'},
+  {time:'5:45 PM',name:'Mock 2 Review',cat:'work'},
+  {time:'6:30 PM',name:'Free time',cat:'personal'},
+  {time:'7:00 PM',name:'Dinner',cat:'health'},
+  {time:'8:00 PM',name:'Mock 3 — SSC CHSL PYQ',cat:'work'},
+  {time:'9:15 PM',name:'Mock 3 Review + Weak area notes',cat:'work'},
+  {time:'10:15 PM',name:'Anki flashcard revision',cat:'work'},
+  {time:'11:00 PM',name:'Wind down',cat:'personal'},
+  {time:'11:30 PM',name:'Sleep',cat:'health'},
+];
+
+/* ---- LOAD ---- */
+let db={tasks:{},template:null,nid:1,mocks:[],gkLog:[],mathLog:[],examDate:null};
+try{const r=localStorage.getItem(KEY);if(r)db=JSON.parse(r);}catch(e){}
+if(!db.template)db.template=BUILTIN_TEMPLATE.map((t,i)=>({...t,id:i+1}));
+if(!db.mocks)db.mocks=[];
+if(!db.gkLog)db.gkLog=[];
+if(!db.mathLog)db.mathLog=[];
+let nid=db.nid||db.template.length+1;
+let showTime=true;
+let tplOpen=false;
+let tplDraft=[];
+let activeMockTab='rbe';
+
+const todayD=new Date();todayD.setHours(0,0,0,0);
+let vy=todayD.getFullYear(),vm=todayD.getMonth();
+let sel=new Date(todayD);
+
+/* ---- SAVE ---- */
+function save(){
+  db.nid=nid;
+  try{localStorage.setItem(KEY,JSON.stringify(db));setSaved();}
+  catch(e){showToast('Storage full — export a backup!');}
+}
+function setSaved(){document.getElementById('sdot').className='sdot';document.getElementById('stxt').textContent='All changes saved';}
+function markSaving(){document.getElementById('sdot').className='sdot dirty';document.getElementById('stxt').textContent='Saving...';}
+
+/* ---- HELPERS ---- */
+function dk(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function sd(a,b){return dk(a)===dk(b)}
+function fmtDate(s){if(!s)return '';const p=s.split('-');return SHORT_MONTHS[parseInt(p[1])-1]+' '+parseInt(p[2]);}
+
+function getDay(d){
+  const k=dk(d);
+  if(!db.tasks[k]){
+    db.tasks[k]=db.template.map(t=>({id:nid++,time:t.time,name:t.name,cat:t.cat,done:false}));
+    save();
+  }
+  return db.tasks[k];
+}
+
+/* ---- TOAST ---- */
+let tt;
+function showToast(m){const el=document.getElementById('toast');el.textContent=m;el.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('show'),2300);}
+
+/* ---- EXAM BANNER ---- */
+function setExamDate(val){
+  db.examDate=val;markSaving();save();updateExamBanner();
+}
+function updateExamBanner(){
+  const inp=document.getElementById('exam-date-inp');
+  if(db.examDate)inp.value=db.examDate;
+  let days=45;
+  if(db.examDate){
+    const exam=new Date(db.examDate);exam.setHours(0,0,0,0);
+    const diff=Math.ceil((exam-todayD)/(1000*60*60*24));
+    days=Math.max(0,diff);
+  }
+  document.getElementById('eb-days-count').textContent=days;
+
+  // subject avgs for banner
+  const avgs=calcSubjAvgs();
+  ['r','e','m','g'].forEach(s=>{
+    const avg=avgs[s];
+    const tgt=SUBJ_TARGETS[s];
+    const pct=avg!==null?Math.round(avg/SUBJ_MAX*100):0;
+    document.getElementById('eb-'+s+'-avg').textContent=avg!==null?avg.toFixed(1):'—';
+    document.getElementById('eb-'+s+'-fill').style.width=pct+'%';
+  });
+
+  // milestones
+  const total=db.mocks.length;
+  const ms=[
+    {label:'First Mock',done:total>=1},
+    {label:'10 Mocks',done:total>=10},
+    {label:'30 Mocks',done:total>=30},
+    {label:'60 Mocks',done:total>=60},
+    {label:'100 Mocks',done:total>=100},
+    {label:'First 170+',done:db.mocks.some(m=>(m.r||0)+(m.e||0)+(m.m||0)+(m.g||0)>=170)},
+  ];
+  document.getElementById('eb-milestones').innerHTML=ms.map(x=>`<div class="eb-ms${x.done?' done':''}">${x.done?'✓ ':''} ${x.label}</div>`).join('');
+}
+
+/* ---- SUBJECT AVGS ---- */
+function calcSubjAvgs(){
+  const sums={r:0,e:0,m:0,g:0},counts={r:0,e:0,m:0,g:0};
+  db.mocks.forEach(m=>{
+    ['r','e','m','g'].forEach(s=>{
+      if(m[s]!=null){sums[s]+=Number(m[s]);counts[s]++;}
+    });
+  });
+  const avgs={};
+  ['r','e','m','g'].forEach(s=>{avgs[s]=counts[s]>0?sums[s]/counts[s]:null;});
+  return avgs;
+}
+
+function updateSubjSummary(){
+  const avgs=calcSubjAvgs();
+  const trends={r:'',e:'',m:'',g:''};
+  // last 5 mocks trend
+  if(db.mocks.length>=2){
+    ['r','e','m','g'].forEach(s=>{
+      const last5=db.mocks.slice(-5).map(m=>m[s]||0);
+      const first=last5[0],last=last5[last5.length-1];
+      if(last>first)trends[s]='up';
+      else if(last<first)trends[s]='down';
+      else trends[s]='flat';
+    });
+  }
+  const nameMap={r:'r',e:'e',m:'m',g:'g'};
+  ['r','e','m','g'].forEach(s=>{
+    const avg=avgs[s];
+    const tgt=SUBJ_TARGETS[s];
+    document.getElementById('ss-'+s+'-avg').textContent=avg!==null?avg.toFixed(1):'—';
+    const pct=avg!==null?Math.round(avg/SUBJ_MAX*100):0;
+    document.getElementById('ss-'+s+'-fill').style.width=pct+'%';
+    const tel=document.getElementById('ss-'+s+'-trend');
+    if(avg===null){tel.textContent='No data yet';tel.className='ss-trend';}
+    else{
+      const gap=avg-tgt;
+      const t=trends[s];
+      const arrow=t==='up'?'↑':t==='down'?'↓':'→';
+      tel.textContent=(gap>=0?'+':'')+gap.toFixed(1)+' vs target  '+arrow+(db.mocks.length>=2?' (last 5)':'');
+      tel.className='ss-trend'+(gap>=0?' up':' down');
+    }
+  });
+}
+
+/* ---- MOCK TABS ---- */
+function switchMockTab(tab,btn){
+  activeMockTab=tab;
+  document.querySelectorAll('.mtab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.mock-entry').forEach(e=>e.classList.remove('active'));
+  document.getElementById('me-'+tab).classList.add('active');
+}
+
+/* ---- LIVE SCORE UPDATE ---- */
+['rbe','cgl','chsl'].forEach(src=>{
+  ['r','e','m','g'].forEach(s=>{
+    const inp=document.getElementById(src+'-'+s);
+    if(inp)inp.addEventListener('input',()=>updateMockLive(src));
+  });
+});
+function updateMockLive(src){
+  let total=0;
+  ['r','e','m','g'].forEach(s=>{
+    const v=parseInt(document.getElementById(src+'-'+s).value)||0;
+    const pct=Math.round(v/SUBJ_MAX*100);
+    document.getElementById(src+'-'+s+'-pct').textContent=pct+'%';
+    total+=v;
+  });
+  const el=document.getElementById(src+'-total');
+  el.textContent=total+' / 200';
+  el.className='mt-score'+(total>=170?' good':total>=140?' ok':' low');
+  const gap=total-170;
+  document.getElementById(src+'-vs').textContent=(gap>=0?'+'+gap+' above':gap+' below')+' target (170)';
+}
+
+/* ---- SAVE MOCK ---- */
+function saveMock(src){
+  const dateEl=document.getElementById('me-'+src+'-date');
+  const date=dateEl.value||dk(sel);
+  const r=parseInt(document.getElementById(src+'-r').value)||0;
+  const e=parseInt(document.getElementById(src+'-e').value)||0;
+  const m=parseInt(document.getElementById(src+'-m').value)||0;
+  const g=parseInt(document.getElementById(src+'-g').value)||0;
+  const notes=document.getElementById(src+'-notes').value.trim();
+  const entry={id:Date.now(),src,date,r,e,m,g,notes};
+  db.mocks.push(entry);
+  markSaving();save();
+  // clear
+  ['r','e','m','g'].forEach(s=>{document.getElementById(src+'-'+s).value='';document.getElementById(src+'-'+s+'-pct').textContent='—';});
+  document.getElementById(src+'-notes').value='';
+  document.getElementById(src+'-total').textContent='0 / 200';
+  document.getElementById(src+'-total').className='mt-score';
+  document.getElementById(src+'-vs').textContent='—';
+  renderMockHistory();
+  updateSubjSummary();
+  updateExamBanner();
+  showToast('Mock saved! Total: '+(r+e+m+g)+'/200');
+}
+
+/* ---- MOCK HISTORY ---- */
+function renderMockHistory(){
+  const list=document.getElementById('mock-history-list');
+  if(!db.mocks.length){list.innerHTML='<div class="mh-empty">No mocks logged yet. Start grinding! 💪</div>';return;}
+  const sorted=[...db.mocks].reverse();
+  list.innerHTML=sorted.map(m=>{
+    const total=(m.r||0)+(m.e||0)+(m.m||0)+(m.g||0);
+    const cls=total>=170?'good':total>=140?'ok':'low';
+    const srcCls=m.src==='rbe'?'rbe':m.src==='cgl'?'cgl':'chsl';
+    const srcLbl=m.src==='rbe'?'RBE':m.src==='cgl'?'CGL PYQ':'CHSL PYQ';
+    return `<div class="mh-row">
+      <span class="mh-date">${fmtDate(m.date)}</span>
+      <span class="mh-src ${srcCls}">${srcLbl}</span>
+      <div class="mh-chips">
+        <span class="mh-chip reasoning">R: ${m.r||0}</span>
+        <span class="mh-chip english">E: ${m.e||0}</span>
+        <span class="mh-chip math">M: ${m.m||0}</span>
+        <span class="mh-chip gk">GK: ${m.g||0}</span>
+      </div>
+      <span class="mh-total ${cls}">${total}/200</span>
+      <button class="mh-del" onclick="deleteMock(${m.id})">×</button>
+      ${m.notes?`<div class="mh-note">"${m.notes.substring(0,80)}${m.notes.length>80?'...':''}"</div>`:''}
+    </div>`;
+  }).join('');
+}
+function deleteMock(id){
+  db.mocks=db.mocks.filter(m=>m.id!==id);
+  markSaving();save();renderMockHistory();updateSubjSummary();updateExamBanner();showToast('Mock deleted');
+}
+
+/* ---- GK LOG ---- */
+function logGKCheck(){}
+function saveGKDay(){
+  const lec1=document.getElementById('gk-lec1').checked;
+  const lec2=document.getElementById('gk-lec2').checked;
+  const pdf1=document.getElementById('gk-pdf1').checked;
+  const pdf2=document.getElementById('gk-pdf2').checked;
+  const topic=document.getElementById('gk-topic').value.trim();
+  const entry={id:Date.now(),date:dk(todayD),lec1,lec2,pdf1,pdf2,topic};
+  // Remove existing entry for today if any
+  db.gkLog=db.gkLog.filter(e=>e.date!==entry.date);
+  db.gkLog.push(entry);
+  markSaving();save();
+  document.getElementById('gk-lec1').checked=false;
+  document.getElementById('gk-lec2').checked=false;
+  document.getElementById('gk-pdf1').checked=false;
+  document.getElementById('gk-pdf2').checked=false;
+  document.getElementById('gk-topic').value='';
+  renderGKLog();showToast('GK day logged!');
+}
+function renderGKLog(){
+  const lecDone=db.gkLog.filter(e=>e.lec1||e.lec2).length;
+  const pdfDone=db.gkLog.filter(e=>e.pdf1||e.pdf2).length;
+  document.getElementById('gk-lec-done').textContent=lecDone;
+  document.getElementById('gk-pdf-done').textContent=pdfDone;
+  const hist=document.getElementById('gk-hist');
+  if(!db.gkLog.length){hist.innerHTML='<div style="text-align:center;padding:1rem;color:var(--muted);font-size:12px">No GK days logged yet</div>';return;}
+  const sorted=[...db.gkLog].reverse().slice(0,10);
+  hist.innerHTML=sorted.map(e=>`
+    <div class="lmh-row">
+      <span class="lmh-date">${fmtDate(e.date)}</span>
+      ${e.lec1||e.lec2?`<span class="lmh-tag gk">${[e.lec1?'L1':'',e.lec2?'L2':''].filter(Boolean).join('+')} ✓</span>`:''}
+      ${e.pdf1||e.pdf2?`<span class="lmh-tag gk">${[e.pdf1?'P1':'',e.pdf2?'P2':''].filter(Boolean).join('+')} PDF</span>`:''}
+      <span style="flex:1;font-size:11px">${e.topic||''}</span>
+      <button class="lmh-del" onclick="deleteGKLog(${e.id})">×</button>
+    </div>
+  `).join('');
+}
+function deleteGKLog(id){db.gkLog=db.gkLog.filter(e=>e.id!==id);markSaving();save();renderGKLog();showToast('GK log deleted');}
+
+/* ---- MATH LOG ---- */
+function logMathCheck(){}
+function saveMathDay(){
+  const lec=document.getElementById('math-lec').checked;
+  const q100=document.getElementById('math-100q').checked;
+  const topic=document.getElementById('math-topic').value.trim();
+  const score=parseInt(document.getElementById('math-score').value)||0;
+  const entry={id:Date.now(),date:dk(todayD),lec,q100,topic,score};
+  db.mathLog=db.mathLog.filter(e=>e.date!==entry.date);
+  db.mathLog.push(entry);
+  markSaving();save();
+  document.getElementById('math-lec').checked=false;
+  document.getElementById('math-100q').checked=false;
+  document.getElementById('math-topic').value='';
+  document.getElementById('math-score').value='';
+  renderMathLog();showToast('Math day logged!');
+}
+function renderMathLog(){
+  const lecDone=db.mathLog.filter(e=>e.lec).length;
+  const qTotal=db.mathLog.reduce((a,e)=>a+(e.q100?100:0),0);
+  document.getElementById('math-lec-done').textContent=lecDone;
+  document.getElementById('math-q-done').textContent=qTotal;
+  const hist=document.getElementById('math-hist');
+  if(!db.mathLog.length){hist.innerHTML='<div style="text-align:center;padding:1rem;color:var(--muted);font-size:12px">No Math days logged yet</div>';return;}
+  const sorted=[...db.mathLog].reverse().slice(0,10);
+  hist.innerHTML=sorted.map(e=>`
+    <div class="lmh-row">
+      <span class="lmh-date">${fmtDate(e.date)}</span>
+      ${e.lec?`<span class="lmh-tag math">Lec ✓</span>`:''}
+      ${e.q100?`<span class="lmh-tag math">100Q ✓</span>`:''}
+      <span style="flex:1;font-size:11px">${e.topic||''}</span>
+      ${e.score?`<span style="font-size:11px;font-weight:600;color:#3A7BD5">${e.score}/100Q</span>`:''}
+      <button class="lmh-del" onclick="deleteMathLog(${e.id})">×</button>
+    </div>
+  `).join('');
+}
+function deleteMathLog(id){db.mathLog=db.mathLog.filter(e=>e.id!==id);markSaving();save();renderMathLog();showToast('Math log deleted');}
+
+/* ---- TEMPLATE EDITOR ---- */
+function toggleTemplate(){
+  tplOpen=!tplOpen;
+  document.getElementById('tpl-panel').classList.toggle('open',tplOpen);
+  if(tplOpen){tplDraft=db.template.map(t=>({...t}));renderTplList();}
+}
+function renderTplList(){
+  const list=document.getElementById('tpl-list');
+  if(!tplDraft.length){list.innerHTML='<div style="text-align:center;padding:1rem;color:var(--muted);font-size:13px">No tasks in template yet.</div>';return;}
+  list.innerHTML=tplDraft.map((t,i)=>`
+    <div class="tpl-task">
+      <div class="stripe" style="background:${CAT_COLORS[t.cat]}" onclick="tplCycleCat(${i})"></div>
+      <input class="tpl-ef tpl-tf" value="${t.time}" onchange="tplDraft[${i}].time=this.value" onblur="tplDraft[${i}].time=this.value" placeholder="Time"/>
+      <input class="tpl-ef tpl-nf" value="${t.name}" onchange="tplDraft[${i}].name=this.value" onblur="tplDraft[${i}].name=this.value" placeholder="Task name"/>
+      <select class="tpl-csel" onchange="tplSetCat(${i},this.value)">
+        <option value="health" ${t.cat==='health'?'selected':''}>Health</option>
+        <option value="work" ${t.cat==='work'?'selected':''}>Work</option>
+        <option value="personal" ${t.cat==='personal'?'selected':''}>Personal</option>
+        <option value="break" ${t.cat==='break'?'selected':''}>Break</option>
+      </select>
+      <button class="tpl-dbtn" onclick="tplDraft.splice(${i},1);renderTplList()">×</button>
+    </div>
+  `).join('');
+}
+function tplCycleCat(i){tplDraft[i].cat=CAT_CYCLE[(CAT_CYCLE.indexOf(tplDraft[i].cat)+1)%CAT_CYCLE.length];renderTplList();}
+function tplSetCat(i,v){tplDraft[i].cat=v;renderTplList();}
+function addToTemplate(){
+  const time=document.getElementById('ta-time').value.trim();
+  const name=document.getElementById('ta-name').value.trim();
+  const cat=document.getElementById('ta-cat').value;
+  if(!name){document.getElementById('ta-name').focus();return;}
+  tplDraft.push({id:nid++,time:time||'—',name,cat});
+  document.getElementById('ta-time').value='';
+  document.getElementById('ta-name').value='';
+  renderTplList();
+}
+function saveTemplate(){
+  db.template=tplDraft.map(t=>({...t}));
+  markSaving();save();
+  showToast('Template saved!');
+  toggleTemplate();
+  renderAll();
+}
+
+/* ---- STATS ---- */
+function updateStats(){
+  const keys=Object.keys(db.tasks||{});
+  let allDone=0,bestCount=0,bestDay='—';
+  keys.forEach(k=>{
+    const ts=db.tasks[k];
+    const d=ts.filter(t=>t.done).length;
+    allDone+=d;
+    if(d>bestCount){bestCount=d;bestDay=k;}
+  });
+  // streak: day counts if ALL tasks done (fixed)
+  let streak=0,d2=new Date(todayD);
+  while(true){
+    const k=dk(d2);const ts=db.tasks[k];
+    if(ts&&ts.length>0&&ts.every(t=>t.done)){streak++;d2.setDate(d2.getDate()-1);}
+    else break;
+  }
+  let mDone=0,mTotal=0;
+  const mp=vy+'-'+String(vm+1).padStart(2,'0');
+  keys.filter(k=>k.startsWith(mp)).forEach(k=>{const ts=db.tasks[k];mDone+=ts.filter(t=>t.done).length;mTotal+=ts.length;});
+  const score=mTotal>0?Math.round(mDone/mTotal*100):0;
+  document.getElementById('st-streak').textContent=streak;
+  document.getElementById('st-streak-sub').textContent=streak===1?'day in a row':'days in a row';
+  document.getElementById('st-month').textContent=score+'%';
+  // FIX: format best day properly
+  if(bestDay!=='—'){
+    const p=bestDay.split('-');
+    document.getElementById('st-best').textContent=SHORT_MONTHS[parseInt(p[1])-1]+' '+parseInt(p[2]);
+  } else {
+    document.getElementById('st-best').textContent='—';
+  }
+  document.getElementById('st-alltime').textContent=allDone;
+}
+
+/* ---- CALENDAR ---- */
+function renderCal(){
+  document.getElementById('month-title').textContent=MONTHS[vm]+' '+vy;
+  const grid=document.getElementById('cal-dates');grid.innerHTML='';
+  const first=new Date(vy,vm,1),last=new Date(vy,vm+1,0);
+  const pad=first.getDay(),total=Math.ceil((pad+last.getDate())/7)*7;
+  for(let i=0;i<total;i++){
+    const cd=new Date(vy,vm,1-pad+i);
+    const isThis=cd.getMonth()===vm;
+    const isToday=sd(cd,todayD),isSel=sd(cd,sel);
+    const k=dk(cd);
+    const tasks=db.tasks[k]||[];
+    const dn=tasks.filter(t=>t.done).length,tn=tasks.length;
+    const pct=tn>0?Math.round(dn/tn*100):0;
+    const allDone=tn>0&&dn===tn;
+    const cats=[...new Set(tasks.map(t=>t.cat))].slice(0,5);
+    const barColor=allDone?'#2EAB7B':pct>=50?'#E09A20':'#3A7BD5';
+    const cell=document.createElement('div');
+    cell.className='dc'+(isThis?'':' other')+(isToday?' today':'')+(isSel?' sel':'')+(allDone&&tn>0?' complete':'');
+    cell.onclick=()=>{sel=new Date(cd);renderAll();};
+    const dots=cats.map(c=>`<div class="cdot" style="background:${CAT_COLORS[c]}${allDone?';opacity:.5':''}"></div>`).join('');
+    const bar=tn>0?`<div class="cell-prog-wrap"><div class="cell-bar-track"><div class="cell-bar-fill" style="width:${pct}%;background:${barColor}"></div></div><div class="cell-count">${dn}/${tn}</div></div>`:'';
+    cell.innerHTML=`<div class="dn">${cd.getDate()}</div><div class="cell-dots">${dots}</div>${bar}`;
+    grid.appendChild(cell);
+  }
+}
+
+/* ---- PANEL ---- */
+function renderPanel(){
+  const k=dk(sel);
+  const tasks=getDay(sel);
+  const dn=tasks.filter(t=>t.done).length,tn=tasks.length;
+  const pct=tn>0?Math.round(dn/tn*100):0;
+  document.getElementById('panel-date').textContent=DAYS[sel.getDay()]+', '+MONTHS[sel.getMonth()]+' '+sel.getDate()+', '+sel.getFullYear();
+  document.getElementById('panel-sub').textContent=tn===0?'No tasks':dn+' of '+tn+' done'+(dn===tn&&tn>0?' — all complete! 🎉':'');
+  document.getElementById('pp-nums').textContent=dn+' / '+tn+' · '+pct+'%';
+  document.getElementById('pp-fill').style.width=pct+'%';
+
+  const cats=CAT_CYCLE.map(c=>{
+    const ct=tasks.filter(t=>t.cat===c);const cd2=ct.filter(t=>t.done).length;
+    return ct.length>0?`<div class="pcat"><div class="legd" style="background:${CAT_COLORS[c]}"></div><span>${c}</span><div class="pcat-bar-wrap"><div class="pcat-bar" style="width:${Math.round(cd2/ct.length*100)}%;background:${CAT_COLORS[c]}"></div></div><span style="font-size:10px;color:var(--muted)">${cd2}/${ct.length}</span></div>`:''
+  }).join('');
+  document.getElementById('pp-cats').innerHTML=cats;
+
+  const list=document.getElementById('task-list');
+  if(!tasks.length){list.innerHTML='<div class="empty-msg">No tasks for this day.</div>';return;}
+  list.innerHTML=tasks.map(t=>`
+    <div class="task${t.done?' done':''}" data-id="${t.id}">
+      <div class="cb" onclick="toggle('${k}',${t.id})">${t.done?'✓':''}</div>
+      <input class="ef tf${showTime?'':' hide'}" value="${t.time}" title="Edit time"
+        onclick="event.stopPropagation()"
+        onchange="eTime('${k}',${t.id},this.value)"
+        onblur="eTime('${k}',${t.id},this.value)"/>
+      <div class="stripe" style="background:${CAT_COLORS[t.cat]}" onclick="cycCat('${k}',${t.id},event)" title="Cycle category"></div>
+      <input class="ef nf" value="${t.name}" title="Edit task"
+        onclick="event.stopPropagation()"
+        onchange="eName('${k}',${t.id},this.value)"
+        onblur="eName('${k}',${t.id},this.value)"/>
+      <select class="csel" onchange="eCat('${k}',${t.id},this.value,event)" onclick="event.stopPropagation()">
+        <option value="health" ${t.cat==='health'?'selected':''}>Health</option>
+        <option value="work" ${t.cat==='work'?'selected':''}>Work</option>
+        <option value="personal" ${t.cat==='personal'?'selected':''}>Personal</option>
+        <option value="break" ${t.cat==='break'?'selected':''}>Break</option>
+      </select>
+      <button class="dbtn" onclick="delT('${k}',${t.id},event)">×</button>
+    </div>
+  `).join('');
+}
+
+function renderAll(){renderCal();renderPanel();updateStats();}
+
+/* ---- TASK ACTIONS ---- */
+function toggle(k,id){const t=db.tasks[k]&&db.tasks[k].find(x=>x.id===id);if(t){t.done=!t.done;markSaving();save();renderAll();}}
+function eTime(k,id,v){const t=db.tasks[k]&&db.tasks[k].find(x=>x.id===id);if(t){t.time=v||'—';markSaving();save();}}
+function eName(k,id,v){const t=db.tasks[k]&&db.tasks[k].find(x=>x.id===id);if(t){t.name=v;markSaving();save();}}
+function eCat(k,id,v,e){if(e)e.stopPropagation();const t=db.tasks[k]&&db.tasks[k].find(x=>x.id===id);if(t){t.cat=v;markSaving();save();renderAll();}}
+function cycCat(k,id,e){
+  e.stopPropagation();
+  const t=db.tasks[k]&&db.tasks[k].find(x=>x.id===id);
+  if(!t)return;t.cat=CAT_CYCLE[(CAT_CYCLE.indexOf(t.cat)+1)%CAT_CYCLE.length];
+  markSaving();save();renderAll();
+}
+function delT(k,id,e){
+  e.stopPropagation();
+  if(db.tasks[k])db.tasks[k]=db.tasks[k].filter(x=>x.id!==id);
+  markSaving();save();renderAll();
+}
+function addTask(){
+  const time=document.getElementById('ni-time').value.trim();
+  const name=document.getElementById('ni-name').value.trim();
+  const cat=document.getElementById('ni-cat').value;
+  if(!name){document.getElementById('ni-name').focus();return;}
+  const k=dk(sel);
+  if(!db.tasks[k])db.tasks[k]=[];
+  db.tasks[k].push({id:nid++,time:time||'—',name,cat,done:false});
+  document.getElementById('ni-time').value='';
+  document.getElementById('ni-name').value='';
+  markSaving();save();renderAll();
+}
+function resetDayToTemplate(){
+  if(!confirm('Reset this day back to your template?'))return;
+  const k=dk(sel);
+  db.tasks[k]=db.template.map(t=>({id:nid++,time:t.time,name:t.name,cat:t.cat,done:false}));
+  markSaving();save();renderAll();showToast('Day reset to your template');
+}
+function resetDay(){
+  const k=dk(sel);if(db.tasks[k])db.tasks[k].forEach(t=>t.done=false);
+  markSaving();save();renderAll();showToast('Checkmarks cleared');
+}
+function shiftMonth(dir){
+  vm+=dir;if(vm<0){vm=11;vy--;}if(vm>11){vm=0;vy++;}
+  sel=new Date(vy,vm,1);renderAll();
+}
+function goToday(){
+  sel=new Date(todayD);vy=todayD.getFullYear();vm=todayD.getMonth();renderAll();
+}
+function toggleTime(){
+  showTime=!showTime;
+  document.getElementById('tt-track').classList.toggle('on',showTime);
+  renderPanel();
+}
+function exportData(){
+  const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='ssc-cgl-backup-'+dk(todayD)+'.json';a.click();
+  showToast('Backup exported!');
+}
+function importData(e){
+  const file=e.target.files[0];if(!file)return;
+  const r=new FileReader();
+  r.onload=ev=>{
+    try{db=JSON.parse(ev.target.result);nid=db.nid||1;save();renderAll();renderMockHistory();renderGKLog();renderMathLog();updateSubjSummary();updateExamBanner();showToast('Data imported!');}
+    catch{showToast('Invalid backup file');}
+  };
+  r.readAsText(file);e.target.value='';
+}
+function clearAll(){
+  if(!confirm('Delete ALL data permanently?'))return;
+  db={tasks:{},template:BUILTIN_TEMPLATE.map((t,i)=>({...t,id:i+1})),nid:BUILTIN_TEMPLATE.length+1,mocks:[],gkLog:[],mathLog:[],examDate:null};
+  nid=db.nid;localStorage.removeItem(KEY);
+  renderAll();renderMockHistory();renderGKLog();renderMathLog();updateSubjSummary();updateExamBanner();
+  showToast('All data cleared');
+}
+
+// keyboard shortcuts
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&tplOpen)toggleTemplate();
+  if(e.key==='Enter'&&document.activeElement.id==='ta-name')addToTemplate();
+  if(e.key==='Enter'&&document.activeElement.id==='ni-name')addTask();
+});
+
+// set today as default date for mock entries
+['rbe','cgl','chsl'].forEach(src=>{
+  const el=document.getElementById('me-'+src+'-date');
+  if(el)el.value=dk(todayD);
+});
+
+// INIT
+renderAll();
+renderMockHistory();
+renderGKLog();
+renderMathLog();
+updateSubjSummary();
+updateExamBanner();
+</script>
+</body>
+</html>
